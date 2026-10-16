@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { formatLKR } from "@/lib/utils";
 import RebuildButton from "./RebuildButton";
+import { formatDayMonth } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Customer Profiles — SH Admin" };
@@ -179,7 +180,7 @@ function ProfileRow({ p }: { p: any }) {
         </p>
       </div>
       <span className="text-[10px] text-brand-500 shrink-0 font-mono">
-        {new Date(p.lastSeenAt).toLocaleDateString("en-LK", { month: "short", day: "numeric" })}
+        {formatDayMonth(p.lastSeenAt)}
       </span>
     </div>
   );

@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { getSetting } from "@/lib/settings";
 import { formatLKR } from "@/lib/utils";
 import { getT } from "@/lib/i18n-server";
+import { formatDate } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "My Account", robots: { index: false, follow: false } };
@@ -51,7 +52,7 @@ export default async function AccountPage() {
                 {orders.map((o) => (
                   <tr key={o.id} className="border-t border-brand-100">
                     <td className="p-2 font-mono">{o.orderNumber}</td>
-                    <td className="p-2">{new Date(o.createdAt).toLocaleDateString()}</td>
+                    <td className="p-2">{formatDate(o.createdAt)}</td>
                     <td className="p-2">{formatLKR(o.total)}</td>
                     <td className="p-2"><span className="px-2 py-0.5 rounded bg-brand-100 text-xs">{t(o.status as any)}</span></td>
                   </tr>

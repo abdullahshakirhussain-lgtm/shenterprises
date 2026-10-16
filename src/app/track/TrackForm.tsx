@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLanguage } from "@/components/LanguageProvider";
 import { formatLKR } from "@/lib/utils";
+import { formatDateTime } from "@/lib/dates";
 
 type OrderResult = {
   orderNumber: string;
@@ -97,7 +98,7 @@ export default function TrackForm() {
               </div>
             )}
             <div className="mt-4 text-xs text-brand-500">
-              Placed {new Date(result.createdAt).toLocaleString()}
+              Placed {formatDateTime(result.createdAt)}
             </div>
           </div>
 

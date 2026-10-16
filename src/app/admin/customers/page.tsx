@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { formatLKR } from "@/lib/utils";
+import { formatDate } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,7 @@ export default async function AdminCustomers() {
                   <td className="p-2">{c.email || "—"}</td>
                   <td className="p-2">{c.orders.length}</td>
                   <td className="p-2">{formatLKR(lv)}</td>
-                  <td className="p-2">{new Date(c.createdAt).toLocaleDateString()}</td>
+                  <td className="p-2">{formatDate(c.createdAt)}</td>
                 </tr>
               );
             })}

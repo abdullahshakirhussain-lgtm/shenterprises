@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import MachineLeadHandled from "./MachineLeadHandled";
+import { formatDateTime } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +39,7 @@ export default async function AdminMachineLeads() {
             <tbody>
               {leads.map(l => (
                 <tr key={l.id} className={`border-b border-brand-100 ${l.handled ? "opacity-55" : ""}`}>
-                  <td className="p-2 whitespace-nowrap text-xs text-brand-500">{new Date(l.createdAt).toLocaleString()}</td>
+                  <td className="p-2 whitespace-nowrap text-xs text-brand-500">{formatDateTime(l.createdAt)}</td>
                   <td className="p-2 font-medium">{l.name}</td>
                   <td className="p-2"><a href={`tel:${l.phone}`} className="text-brand-700 font-mono hover:underline">{l.phone}</a></td>
                   <td className="p-2 text-xs">{l.modelNumber || "—"}</td>

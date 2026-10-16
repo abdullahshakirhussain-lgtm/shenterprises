@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { formatLKR } from "@/lib/utils";
 import Link from "next/link";
+import { formatDateTime } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -214,7 +215,7 @@ export default async function AdminAnalytics(props: { searchParams: Promise<{ da
                 <tr key={c.id} className="border-t border-brand-100">
                   <td className="py-1 font-mono text-xs">{c.id.slice(0, 8)}…</td>
                   <td>{formatLKR(c.total)}</td>
-                  <td>{new Date(c.updatedAt).toLocaleString()}</td>
+                  <td>{formatDateTime(c.updatedAt)}</td>
                 </tr>
               ))}
             </tbody>

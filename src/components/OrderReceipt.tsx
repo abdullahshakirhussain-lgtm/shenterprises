@@ -1,4 +1,5 @@
 import { formatLKR } from "@/lib/utils";
+import { formatDateTime } from "@/lib/dates";
 import type { PublicOrder } from "@/lib/orders";
 
 /**
@@ -12,9 +13,7 @@ const STATUS_LABEL: Record<string, string> = {
 };
 
 export default function OrderReceipt({ order }: { order: PublicOrder }) {
-  const placed = new Date(order.createdAt).toLocaleString("en-GB", {
-    day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
-  });
+  const placed = formatDateTime(order.createdAt);
   const payment = order.paymentMethod === "cod" ? "Cash on delivery" : "Bank deposit";
   const cancelled = order.status === "cancelled";
 

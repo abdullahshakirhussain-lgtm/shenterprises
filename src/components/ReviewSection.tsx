@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { formatDate } from "@/lib/dates";
 
 type Review = { id: number; name: string; rating: number; title: string | null; body: string; createdAt: string };
 
@@ -85,7 +86,7 @@ export default function ReviewSection({ productId, initialReviews }: { productId
             </div>
             {r.title && <div className="font-semibold mt-1">{r.title}</div>}
             <p className="mt-1 text-brand-800 whitespace-pre-line text-sm">{r.body}</p>
-            <div className="text-xs text-brand-500 mt-1">{new Date(r.createdAt).toLocaleDateString()}</div>
+            <div className="text-xs text-brand-500 mt-1">{formatDate(r.createdAt)}</div>
           </div>
         ))}
       </div>

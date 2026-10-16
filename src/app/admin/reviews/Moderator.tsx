@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { formatDateTime } from "@/lib/dates";
 
 type Row = { id: number; name: string; rating: number; title: string | null; body: string; approved: boolean; createdAt: string; productName: string; productSlug: string };
 
@@ -25,7 +26,7 @@ export default function ReviewModerator({ initial }: { initial: Row[] }) {
               <a href={`/product/${r.productSlug}`} target="_blank" className="text-sm text-brand-700 underline">{r.productName}</a>
               {r.title && <div className="font-semibold mt-1">{r.title}</div>}
               <p className="mt-1 text-sm whitespace-pre-line">{r.body}</p>
-              <div className="text-xs text-brand-500 mt-1">{new Date(r.createdAt).toLocaleString()}</div>
+              <div className="text-xs text-brand-500 mt-1">{formatDateTime(r.createdAt)}</div>
             </div>
             <div className="flex flex-col gap-2 shrink-0">
               <button onClick={() => toggle(r.id, !r.approved)} className={`text-sm px-3 py-1 rounded border ${r.approved ? "border-green-300 bg-green-50 text-green-800" : "border-amber-300 bg-amber-50 text-amber-800"}`}>

@@ -3,6 +3,7 @@ import { formatLKR } from "@/lib/utils";
 import { notFound } from "next/navigation";
 import StatusForm from "./StatusForm";
 import WhatsAppButton from "./WhatsAppButton";
+import { formatDateTime } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export default async function OrderDetail(props: { params: Promise<{ id: string 
       <div className="lg:col-span-2 space-y-4">
         <div className="card p-5">
           <h1 className="font-display text-2xl text-brand-900 mb-2">Order {o.orderNumber}</h1>
-          <div className="text-sm text-brand-700">Placed {new Date(o.createdAt).toLocaleString()}</div>
+          <div className="text-sm text-brand-700">Placed {formatDateTime(o.createdAt)}</div>
           {o.source && <div className="text-xs text-brand-500 mt-1">Source: {o.source}</div>}
         </div>
         <div className="card p-5">

@@ -18,11 +18,14 @@ const nextConfig = {
   },
   experimental: {
     serverActions: { bodySizeLimit: "10mb" },
-    // Keep dynamic pages in the client-side router cache for 30s,
-    // static pages for 5 min. Makes browser back/forward instant.
+    // Client router cache. dynamic: 0 — the old 30s made admin show stale order
+    // lists (new orders missing) when clicking between pages; shop pages are
+    // server-cached and fast anyway, and back/forward still reuses history.
+    // static: 60s for fully-prefetched pages (shop Prev/Next), kept short so a
+    // just-out-of-stock item can't linger.
     staleTimes: {
-      dynamic: 30,
-      static: 300,
+      dynamic: 0,
+      static: 60,
     },
   },
   // Note: per-file Cache-Control headers are set inside the /uploads/[...path]

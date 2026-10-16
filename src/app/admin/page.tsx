@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { formatLKR } from "@/lib/utils";
 import Link from "next/link";
+import AdminLiveRefresh from "@/components/AdminLiveRefresh";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +27,7 @@ export default async function AdminDashboard() {
   return (
     <div className="container-x py-6">
       <h1 className="font-display text-2xl text-brand-900 mb-4">Dashboard</h1>
+      <AdminLiveRefresh latestOrderId={recentOrders[0]?.id ?? 0} />
       <div className="grid sm:grid-cols-2 md:grid-cols-5 gap-3 mb-6">
         {stats.map((s) => (
           <Link key={s.label} href={s.href} className="card p-4 hover:border-brand-400">

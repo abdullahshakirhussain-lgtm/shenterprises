@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import UserDiscountForm from "./DiscountForm";
+import { formatDate } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +27,7 @@ export default async function AdminUsers() {
                 <td className="p-2">{u.phone}</td>
                 <td className="p-2">{u.orders.length}</td>
                 <td className="p-2">Rs. {u.orders.reduce((s, o) => s + o.total, 0).toLocaleString()}</td>
-                <td className="p-2">{new Date(u.createdAt).toLocaleDateString()}</td>
+                <td className="p-2">{formatDate(u.createdAt)}</td>
                 <td className="p-2"><UserDiscountForm userId={u.id} initial={u.discountRate} /></td>
               </tr>
             ))}
