@@ -1,11 +1,13 @@
 import ProductCard from "@/components/ProductCard";
 import { listingPrice } from "@/lib/commerce";
 import Link from "next/link";
+import { permanentRedirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { memo } from "@/lib/memo";
 import { getT } from "@/lib/i18n-server";
 import type { Metadata } from "next";
-import { langAlternates } from "@/lib/seoLang";
+import { langAlternates, langPath } from "@/lib/seoLang";
+import { headers } from "next/headers";
 
 export const dynamic = "force-dynamic";
 // Canonical strips all filter/sort/pagination params (q/cat/sort/min/max/page)
@@ -29,6 +31,15 @@ export default async function ShopPage(props: { searchParams: Promise<SP> }) {
   const min = parseFloat(searchParams.min || "");
   const max = parseFloat(searchParams.max || "");
   const page = Math.max(1, Math.min(100000, parseInt(searchParams.page || "1", 10) || 1));
+  // Page 1 has one URL: /shop?page=1 (or a junk page value) folds into the same URL without it.
+  if (searchParams.page !== undefined && String(page) !== searchParams.page || searchParams.page === "1") {
+    const rest = new URLSearchParams(Object.entries(searchParams).filter(([k, v]) => k !== "page" && typeof v === "string" && v) as [string, string][]);
+    if (page > 1) rest.set("page", String(page));
+    const s = rest.toString();
+    // Stay in the URL's own language (/si/shop, /ta/shop); the cookie doesn't decide URLs.
+    const urlLang = (await headers()).get("x-sh-lang");
+    permanentRedirect(langPath("/shop", urlLang === "si" || urlLang === "ta" ? urlLang : "en") + (s ? `?${s}` : ""));
+  }
   const inStockOnly = searchParams.stock === "in";
 
   const where: any = { active: true };
@@ -177,7 +188,7 @@ export default async function ShopPage(props: { searchParams: Promise<SP> }) {
           {totalPages > 1 && (
             <div className="mt-8 flex items-center justify-center gap-2 flex-wrap">
               {page > 1 && (
-                <Link prefetch href={`/shop${qs({ page: String(page - 1) })}`} className="btn-secondary text-sm">{t("prev")}</Link>
+                <Link prefetch href={`/shop${qs({ page: page - 1 > 1 ? String(page - 1) : undefined })}`} className="btn-secondary text-sm">{t("prev")}</Link>
               )}
               <span className="text-sm text-brand-700 px-3">
                 {t("page_of")} <strong>{page}</strong> {t("of")} {totalPages}

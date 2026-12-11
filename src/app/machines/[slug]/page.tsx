@@ -73,7 +73,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
   // Machine detail metadata — type phrase leads, model number follows.
   const m = await loadMachine(params.slug);
-  if (!m) return { title: "Machine not found" };
+  if (!m || !m.active) notFound(); // real 404 before any HTML is sent
   const title = machineTitle(m);
   const desc = (
     m.seoIntro ||

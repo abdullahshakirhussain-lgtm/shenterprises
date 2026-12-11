@@ -25,7 +25,7 @@ function loadCategory(slug: string) {
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await props.params;
   const cat = await loadCategory(params.slug);
-  if (!cat) return { title: "Category not found" };
+  if (!cat) notFound(); // real 404 before any HTML is sent
   return {
     title: `${localizedName(cat as any, await getServerLang())} — Buy ${cat.name} Online in Sri Lanka`,
     description: CATEGORY_CONTENT[cat.slug]?.meta || `Shop ${cat.name.toLowerCase()} at SH Enterprises. Island-wide delivery in Sri Lanka with cash on delivery available.`,

@@ -15,6 +15,8 @@ import { unitLabel } from "./utils";
  *   not in the feed either.
  */
 const SITE = process.env.SITE_URL || "https://shenterprises.lk";
+/** Google Merchant needs full image URLs; site-relative ones (/uploads/…) get the site origin. */
+const absUrl = (u: string | null | undefined) => (u && u.startsWith("/") && !u.startsWith("//") ? SITE + u : u);
 const MAX_COMBOS = 60;
 const TYPE_LABEL: Record<string, string> = { size: "Size", length: "Length", pack: "Pack", color: "Colour" };
 
@@ -64,8 +66,8 @@ export async function buildMerchantFeed(): Promise<string> {
         tag("title", title),
         tag("description", (p.description || p.name).slice(0, 5000)),
         tag("link", `${SITE}/product/${p.slug}${ids.length ? `?v=${ids.join(",")}` : ""}`),
-        tag("image_link", colour?.imageUrl || p.imageUrl),
-        ...extraImages.filter(u => u !== p.imageUrl).map(u => tag("additional_image_link", u)),
+        tag("image_link", absUrl(colour?.imageUrl || p.imageUrl)),
+        ...extraImages.filter(u => u !== p.imageUrl).map(u => tag("additional_image_link", absUrl(u))),
         tag("availability", "in_stock"),
         tag("price", money(onSale ? regular : price)),
         onSale ? tag("sale_price", money(price)) : "",

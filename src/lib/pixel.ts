@@ -126,12 +126,31 @@ export function pixelTrack(
 }
 
 
+/**
+ * Resolves once the page has finished loading and the browser is idle (about
+ * 3–5 s after load). Meta's fbevents.js runs ~280 ms of main-thread work; doing
+ * that while the visitor is first tapping made taps feel slow (Core Web Vitals
+ * INP). Events tracked before then wait in the queue below, and every event is
+ * also sent server-side straight away (CAPI, same event_id), so none are lost.
+ */
+function whenPageIdle(): Promise<void> {
+  return new Promise(resolve => {
+    const afterLoad = () => setTimeout(() => {
+      const ric = (window as any).requestIdleCallback as undefined | ((cb: () => void, o: { timeout: number }) => void);
+      ric ? ric(() => resolve(), { timeout: 2000 }) : resolve();
+    }, 2500);
+    if (document.readyState === "complete") afterLoad();
+    else window.addEventListener("load", afterLoad, { once: true });
+  });
+}
+
 // A shared promise queues early events until server-hashed matching data is ready.
 let initialization: Promise<void> | undefined;
 function initializePixel(): Promise<void> {
  if (initialization) return initialization;
  initialization = (async () => {
    browserSession();
+   await whenPageIdle();
    const matching = await fetch("/api/meta/identity", { signal: AbortSignal.timeout(5000), cache: "no-store" })
      .then(r => r.ok ? r.json() : {}).catch(() => ({}));
    if (!window.fbq) {

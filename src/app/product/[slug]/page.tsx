@@ -29,7 +29,9 @@ function loadProduct(slug: string) {
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await props.params;
   const p = await loadProduct(params.slug);
-  if (!p) return { title: "Product not found" };
+  // Missing or switched-off product: a real 404, decided before any HTML is sent
+  // (the page's own notFound() runs after streaming starts, which gave a 200 + noindex).
+  if (!p || !p.active) notFound();
   const lang = await getServerLang();
   return {
     title: lang === "en" ? (p.metaTitle || p.name) : productName(p, lang),

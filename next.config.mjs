@@ -18,6 +18,8 @@ const nextConfig = {
   },
   experimental: {
     serverActions: { bodySizeLimit: "10mb" },
+    // Put the site's CSS inside the HTML instead of a separate render-blocking request.
+    inlineCss: true,
     // Client router cache. dynamic: 0 — the old 30s made admin show stale order
     // lists (new orders missing) when clicking between pages; shop pages are
     // server-cached and fast anyway, and back/forward still reuses history.
