@@ -23,7 +23,10 @@ html, body {
   color: var(--foreground);
   /* Belt-and-suspenders: hard-cap horizontal overflow so nothing can leak out and
      create a scrollable phantom column on mobile (decorative blobs, oversized type, etc). */
-  overflow-x: hidden;
+  overflow-x: hidden; /* older browsers */
+  /* clip does the same job without turning body into a scroll box, which silently
+     stopped the sticky header from sticking */
+  overflow-x: clip;
   max-width: 100vw;
 }
 body {
